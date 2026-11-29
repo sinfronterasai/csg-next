@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HoloBlog from "./HoloBlog";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { SeoJsonLd } from "@/components/seo/SeoJsonLd";
@@ -54,6 +55,7 @@ export default async function BlogIndex() {
           Reflections on astrology, tarot, timing, and the choices that make a reading useful.
         </p>
       </header>
+      <HoloBlog />
       {featuredPosts.length === 0 ? (
         <p className="mt-10 text-lg text-muted-foreground">
           New writing is on the way. Articles are published here as they complete editorial review.
