@@ -16,6 +16,7 @@ export default function Footer() {
             <h4 className="font-serif text-white tracking-widest uppercase mb-4">Navigations</h4>
             <ul className="space-y-2">
               <li><a href="/astrology" className="hover:text-white transition-colors">Astrology Guide</a></li>
+              <li><a href="/academy/astrology-from-zero" className="hover:text-white transition-colors">Astrology from Zero</a></li>
               <li><a href="/zodiac" className="hover:text-white transition-colors">The 12 Signs</a></li>
               <li><a href="/constellations" className="hover:text-white transition-colors">Star Map Explorer</a></li>
               <li><a href="/birth-chart" className="hover:text-white transition-colors">Transit Calculator</a></li>
