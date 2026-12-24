@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import CourseView, { parseProgress } from '../../src/app/academy/astrology-from-zero/CourseView';
 import { LESSONS } from '../../src/lib/academy/Module01';
 describe('course browser interactions',()=>{
@@ -40,7 +40,7 @@ describe('full course learner interactions',()=>{
     fireEvent.change(screen.getByLabelText('Your reflection'),{target:{value:'I recorded the element and modality.'}});
     l.questions.forEach(q=>fireEvent.click(screen.getByLabelText(q.options[q.answer])));
     expect(complete.disabled).toBe(true);
-    l.activity!.tasks.forEach(q=>fireEvent.click(screen.getByLabelText(q.options[q.answer])));
+    l.activity!.tasks.forEach((q,i)=>fireEvent.click(within(screen.getByRole('group',{name:(i+1)+'. '+q.prompt})).getByLabelText(q.options[q.answer])));
     expect(complete.disabled).toBe(false);
     fireEvent.click(complete);
     expect(screen.getByText('1 of 40 lessons complete')).toBeTruthy();
